@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanch Tech — Custom Glass & Aluminium Fabrication, Islamabad</title>
+<meta name="description" content="Kanch Tech: custom glass, tinted glass, and aluminium fabrication in Islamabad. Tempered glass, sliding doors, partitions, storefronts and shower enclosures — measured, cut, and installed.">
+
+<!--
+  ============================================================
+  HOW TO EDIT THIS SITE
+  ============================================================
+  This is ONE file. Open it in any text editor (Notepad,
+  TextEdit, VS Code, or even Google Docs' "plain text" view)
+  to make changes. No coding tools needed.
+
+  TO CHANGE TEXT:
+    Find the sentence you want to change and just retype it.
+    Everything is in plain English between tags like this:
+    <p>Change the words in here.</p>
+
+  TO CHANGE A PHONE NUMBER, ADDRESS, ETC:
+    Search (Ctrl+F / Cmd+F) for the current number/text and
+    replace it. It appears in a couple of places.
+
+  TO ADD YOUR OWN PHOTOS:
+    Every gallery tile and the leadership photo currently show
+    a placeholder. Search for "REPLACE IMAGE" comments below —
+    each one tells you exactly what to swap in. You'll change:
+        <img src="PASTE-YOUR-IMAGE-LINK-HERE.jpg" ...>
+    to your own image's web address, or a local file like
+    "photos/shopfront.jpg" if you upload photos alongside
+    this file.
+
+  TO PUBLISH IT ONLINE:
+    Free options: GitHub Pages, Netlify Drop, or Google Sites
+    (upload this as your homepage). Just ask me and I'll walk
+    you through whichever you pick.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --charcoal:#15171A;
+    --charcoal-2:#1E2225;
+    --steel:#7C8792;
+    --steel-light:#B9C2C9;
+    --frost:#F2F5F4;
+    --frost-2:#E7ECEB;
+    --tint:#A9D3D8;
+    --tint-deep:#6FA6AD;
+    --brass:#C08A3E;
+    --brass-dark:#8F6428;
+    --ink:#15171A;
+    --line: rgba(21,23,26,0.12);
+    --line-light: rgba(242,245,244,0.16);
+    --display: 'Archivo', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--frost);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ padding:96px 6vw; }
+  h1,h2,h3{ font-family:var(--display); letter-spacing:-0.01em; }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--brass);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6vw;
+    background:rgba(242,245,244,0.72);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:1.15rem;
+    letter-spacing:-0.01em;
+  }
+  .logo span{ color:var(--brass); }
+  nav ul{ display:flex; gap:36px; }
+  nav a{
+    font-size:0.92rem; font-weight:500;
+    position:relative; padding-bottom:4px;
+  }
+  nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0;
+    height:1px; background:var(--brass);
+    transform:scaleX(0); transform-origin:right;
+    transition:transform .25s ease;
+  }
+  nav a:hover::after{ transform:scaleX(1); transform-origin:left; }
+  .nav-cta{
+    font-family:var(--mono); font-size:0.82rem;
+    border:1px solid var(--charcoal);
+    padding:9px 18px; border-radius:2px;
+  }
+  .menu-btn{ display:none; background:none; border:none; cursor:pointer; }
+  .menu-btn span{ display:block; width:24px; height:2px; background:var(--ink); margin:5px 0; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:170px 6vw 110px;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+    background:linear-gradient(180deg,var(--frost) 0%, var(--frost-2) 100%);
+    overflow:hidden;
+  }
+  .hero-copy h1{
+    font-size:clamp(2.4rem, 4.6vw, 4.2rem);
+    font-weight:800;
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero-copy h1 em{
+    font-style:normal;
+    color:var(--tint-deep);
+  }
+  .hero-copy p{
+    font-size:1.08rem;
+    color:#3B4247;
+    max-width:44ch;
+    margin-bottom:34px;
+  }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono);
+    font-size:0.86rem;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary{ background:var(--charcoal); color:var(--frost); }
+  .btn-primary:hover{ transform:translateY(-2px); background:var(--charcoal-2); }
+  .btn-ghost{ border:1px solid var(--charcoal); }
+  .btn-ghost:hover{ transform:translateY(-2px); background:var(--charcoal); color:var(--frost); }
+
+  /* Signature visual: glass sheets leaning in a rack */
+  .glass-rack{
+    position:relative;
+    height:420px;
+    perspective:900px;
+  }
+  .rack-floor{
+    position:absolute; left:6%; right:6%; bottom:14%;
+    height:1px; background:var(--steel);
+    opacity:.5;
+  }
+  .pane{
+    position:absolute;
+    bottom:16%;
+    width:150px; height:280px;
+    border-radius:3px;
+    background:linear-gradient(155deg, rgba(169,211,216,0.32), rgba(255,255,255,0.06) 45%, rgba(124,135,146,0.18));
+    border:1px solid rgba(255,255,255,0.55);
+    box-shadow:0 30px 60px -20px rgba(21,23,26,0.35), inset 0 0 40px rgba(255,255,255,0.15);
+    backdrop-filter:blur(2px);
+    transform-origin:bottom center;
+    transition:transform .4s ease;
+  }
+  .pane::after{
+    content:attr(data-spec);
+    position:absolute; left:10px; bottom:10px;
+    font-family:var(--mono); font-size:0.62rem;
+    letter-spacing:.06em;
+    color:var(--charcoal-2);
+    background:var(--brass);
+    padding:3px 7px; border-radius:2px;
+    opacity:.92;
+  }
+  .pane.p1{ left:2%;  transform:rotate(-11deg); z-index:1; }
+  .pane.p2{ left:20%; transform:rotate(-5deg);  z-index:2; }
+  .pane.p3{ left:38%; transform:rotate(1deg);   z-index:3; }
+  .pane.p4{ left:56%; transform:rotate(7deg);   z-index:2; }
+  .pane.p5{ left:74%; transform:rotate(13deg);  z-index:1; }
+
+  /* ---------- LEADERSHIP ---------- */
+  .about{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:64px;
+    background:var(--charcoal);
+    color:var(--frost);
+  }
+  .about .eyebrow{ color:var(--tint); }
+  .about .eyebrow::before{ background:var(--tint); }
+  .about-photo{
+    aspect-ratio:4/5;
+    border-radius:4px;
+    background:
+      linear-gradient(160deg, rgba(169,211,216,0.18), rgba(255,255,255,0.03)),
+      var(--charcoal-2);
+    border:1px solid var(--line-light);
+    display:flex; align-items:flex-end;
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .about-photo .tag{
+    font-family:var(--mono); font-size:0.72rem;
+    color:var(--steel-light);
+  }
+  .about h2{
+    font-size:clamp(1.8rem,3vw,2.6rem);
+    margin-bottom:18px;
+    font-weight:700;
+  }
+  .about p{ color:var(--steel-light); max-width:56ch; margin-bottom:16px; }
+  .about-quote{
+    font-family:var(--display);
+    font-size:1.3rem;
+    font-weight:600;
+    color:var(--frost);
+    border-left:2px solid var(--brass);
+    padding-left:20px;
+    margin:26px 0 30px;
+    max-width:52ch;
+  }
+  .contact-line{
+    font-family:var(--mono);
+    font-size:0.92rem;
+    display:flex; gap:24px; flex-wrap:wrap;
+    color:var(--tint);
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services h2{
+    font-size:clamp(1.9rem,3.2vw,2.8rem);
+    max-width:16ch;
+    margin-bottom:56px;
+  }
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .service-card{
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:34px 28px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 24px 40px -22px rgba(21,23,26,0.28);
+  }
+  .service-tag{
+    font-family:var(--mono); font-size:0.68rem;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--brass-dark);
+    background:rgba(192,138,62,0.12);
+    display:inline-block;
+    padding:4px 9px; border-radius:2px;
+    margin-bottom:18px;
+  }
+  .service-card h3{
+    font-size:1.28rem;
+    margin-bottom:12px;
+    font-weight:700;
+  }
+  .service-card p{ color:#3B4247; font-size:0.95rem; margin-bottom:18px; }
+  .service-card ul li{
+    font-size:0.88rem;
+    padding:9px 0;
+    border-top:1px solid var(--line);
+    color:#3B4247;
+  }
+  .service-card ul li b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ background:var(--frost-2); }
+  .gallery-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; gap:20px; flex-wrap:wrap;
+  }
+  .gallery-head h2{ font-size:clamp(1.9rem,3.2vw,2.8rem); }
+  .gallery-head p{ color:#3B4247; max-width:42ch; font-size:0.95rem; }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:260px;
+    gap:18px;
+  }
+  .gallery-grid > *:first-child{ grid-column:span 2; grid-row:span 2; }
+  .g-tile{
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(150deg, rgba(169,211,216,0.35), rgba(124,135,146,0.15));
+  }
+  .g-tile img{ width:100%; height:100%; object-fit:cover; }
+  .g-caption{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:16px 18px;
+    background:linear-gradient(0deg, rgba(21,23,26,0.75), transparent);
+    color:var(--frost);
+    font-family:var(--mono);
+    font-size:0.78rem;
+  }
+  .g-placeholder{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:0.72rem;
+    color:var(--charcoal-2); opacity:.55;
+    text-align:center; padding:20px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    background:var(--charcoal);
+    color:var(--frost);
+  }
+  .contact .eyebrow{ color:var(--tint); }
+  .contact .eyebrow::before{ background:var(--tint); }
+  .contact h2{ font-size:clamp(1.9rem,3.2vw,2.6rem); margin-bottom:20px; }
+  .contact p{ color:var(--steel-light); margin-bottom:26px; max-width:46ch; }
+  .info-row{
+    display:flex; gap:16px; padding:18px 0;
+    border-top:1px solid var(--line-light);
+  }
+  .info-row:last-child{ border-bottom:1px solid var(--line-light); }
+  .info-label{ font-family:var(--mono); font-size:0.72rem; color:var(--steel); width:120px; flex-shrink:0; text-transform:uppercase; letter-spacing:.06em; }
+  .info-val{ font-size:0.98rem; color:var(--frost); }
+  .info-val a:hover{ color:var(--tint); }
+  .map-frame{
+    border-radius:6px;
+    border:1px solid var(--line-light);
+    aspect-ratio:1/1;
+    background:linear-gradient(160deg, rgba(169,211,216,0.16), rgba(255,255,255,0.02));
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    padding:30px;
+  }
+  .map-frame a{
+    font-family:var(--mono); font-size:0.85rem;
+    color:var(--tint); border-bottom:1px solid var(--tint);
+    padding-bottom:2px;
+  }
+
+  footer{
+    padding:34px 6vw;
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--charcoal);
+    color:var(--steel);
+    font-family:var(--mono); font-size:0.76rem;
+    border-top:1px solid var(--line-light);
+    flex-wrap:wrap; gap:10px;
+  }
+
+  [data-reveal]{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  [data-reveal].in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:900px){
+    .hero, .about, .contact{ grid-template-columns:1fr; }
+    .service-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:200px; }
+    .gallery-grid > *:first-child{ grid-column:span 2; grid-row:span 1; }
+    nav ul{
+      position:fixed; top:68px; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--frost); border-bottom:1px solid var(--line);
+      padding:10px 6vw; transform:translateY(-130%); transition:transform .3s ease;
+    }
+    nav ul.open{ transform:translateY(0); }
+    nav ul li{ padding:14px 0; border-bottom:1px solid var(--line); }
+    .nav-cta{ display:none; }
+    .menu-btn{ display:block; }
+    .glass-rack{ height:280px; margin-top:20px; }
+    .pane{ width:100px; height:190px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KANCH<span>·</span>TECH</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="tel:+923215105602">Call: 0321 5105602</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">Islamabad · Glass &amp; Aluminium Fabrication</div>
+    <h1>Your vision, <em>custom crafted</em> in glass and aluminium.</h1>
+    <!-- EDIT: main intro paragraph -->
+    <p>Kanch Tech cuts, supplies, and installs tempered glass, tinted glass, and aluminium systems for homes and commercial spaces across Islamabad — measured on-site, fabricated with zero margin for error.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://wa.me/923215105602" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn btn-ghost" href="#contact">Visit the workshop</a>
+    </div>
+  </div>
+
+  <div class="glass-rack" id="glassRack" aria-hidden="true">
+    <div class="rack-floor"></div>
+    <div class="pane p1" data-spec="6MM CLEAR"></div>
+    <div class="pane p2" data-spec="10MM TINTED"></div>
+    <div class="pane p3" data-spec="12MM LAMINATED"></div>
+    <div class="pane p4" data-spec="TEMPERED"></div>
+    <div class="pane p5" data-spec="REFLECTIVE"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT / LEADERSHIP ================= -->
+<section class="about" id="about" data-reveal>
+  <div class="about-photo">
+    <!--
+      REPLACE IMAGE: leadership photo.
+      Delete the <div class="tag">...</div> line below and
+      replace with: <img src="your-photo.jpg" alt="Ch. Moazzam Masood">
+    -->
+    <div class="tag">[ Photo of Ch. Moazzam Masood — replace this tile ]</div>
+  </div>
+  <div>
+    <div class="eyebrow">Leadership at Kanch Tech</div>
+    <h2>Ch. Moazzam Masood</h2>
+    <p class="about-quote">"Every project at Kanch Tech is handled with zero margin for error."</p>
+    <!-- EDIT: leadership bio paragraph -->
+    <p>Reach out directly to discuss your blueprint, glass choices, or custom aluminium requirements — from a single shower enclosure to a full commercial storefront.</p>
+    <div class="contact-line">
+      <a href="tel:+923215105602">📞 0321 5105602</a>
+      <a href="tel:+923005105602">📞 0300 5105602</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services" data-reveal>
+  <div class="eyebrow">Our Services &amp; Expertise</div>
+  <h2>Everything between raw material and a finished, fitted job.</h2>
+  <div class="service-grid">
+
+    <div class="service-card">
+      <span class="service-tag">Glass</span>
+      <h3>Custom Glass &amp; Tinted Glass Work</h3>
+      <p>For residential homes and commercial spaces alike — cut, supplied, and installed.</p>
+      <ul>
+        <li><b>Tempered &amp; laminated safety glass</b> — structural strength, shopfronts, glass doors</li>
+        <li><b>Tinted &amp; reflective glass</b> — solar control, privacy, heat reduction</li>
+        <li><b>Office partitions &amp; glass walls</b> — frameless or aluminium-framed</li>
+        <li><b>Custom shower enclosures</b> — leak-proof, tailored to your bathroom</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-tag">Aluminium</span>
+      <h3>Aluminium Fabrications &amp; Systems</h3>
+      <p>Durable, high-precision work built to withstand weather without losing its lines.</p>
+      <ul>
+        <li><b>Sliding doors &amp; windows</b> — smooth-gliding, sound-insulated systems</li>
+        <li><b>Commercial storefronts</b> — heavy-duty framing for shops and plazas</li>
+        <li><b>Custom structural work</b> — enclosures, partitions, decorative grille work</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-tag">Install</span>
+      <h3>End-to-End Fabrication &amp; Installation</h3>
+      <p>Have a drawing or a unique design in mind? We bring it to life, start to finish.</p>
+      <ul>
+        <li><b>On-site measurements</b> — precise surveys for a perfect fit</li>
+        <li><b>Local &amp; imported stock</b> — a wide range of material grades</li>
+        <li><b>Professional fitting</b> — handled by experienced technicians</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery" data-reveal>
+  <div class="gallery-head">
+    <div>
+      <div class="eyebrow">Gallery</div>
+      <h2>Recent work</h2>
+    </div>
+    <p>Photos from real jobs — partitions, storefronts, sliding systems, and shower enclosures fitted around Islamabad.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <!--
+      REPLACE IMAGES: each tile below is a placeholder.
+      To add a real photo, replace the <div class="g-placeholder">
+      line with: <img src="your-photo.jpg" alt="short description">
+      Keep the <div class="g-caption"> so the label stays.
+    -->
+    <div class="g-tile">
+      <div class="g-placeholder">[ Replace with photo:<br>frameless glass office partition ]</div>
+      <div class="g-caption">Frameless glass partition — commercial office, Islamabad</div>
+    </div>
+    <div class="g-tile">
+      <div class="g-placeholder">[ Replace with photo:<br>aluminium sliding doors ]</div>
+      <div class="g-caption">Aluminium sliding doors — residential installation</div>
+    </div>
+    <div class="g-tile">
+      <div class="g-placeholder">[ Replace with photo:<br>tinted glass storefront ]</div>
+      <div class="g-caption">Tinted glass storefront — retail shop, Murree Road</div>
+    </div>
+    <div class="g-tile">
+      <div class="g-placeholder">[ Replace with photo:<br>custom shower enclosure ]</div>
+      <div class="g-caption">Custom shower enclosure — leak-proof glass cabin</div>
+    </div>
+    <div class="g-tile">
+      <div class="g-placeholder">[ Replace with photo:<br>aluminium storefront framing ]</div>
+      <div class="g-caption">Heavy-duty storefront framing — commercial plaza</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" data-reveal>
+  <div>
+    <div class="eyebrow">Get in touch</div>
+    <h2>Bring us your blueprint.</h2>
+    <p>Call, message on WhatsApp, or come by the workshop to see material quality in person before you decide.</p>
+
+    <div class="info-row">
+      <div class="info-label">Phone</div>
+      <div class="info-val"><a href="tel:+923215105602">0321 5105602</a></div>
+    </div>
+    <div class="info-row">
+      <div class="info-label">WhatsApp</div>
+      <div class="info-val"><a href="https://wa.me/923005105602" target="_blank" rel="noopener">0300 5105602</a></div>
+    </div>
+    <div class="info-row">
+      <div class="info-label">Workshop</div>
+      <div class="info-val">Hall # 28-G, Twin City Complex, Near Faiz-ul-Islam, Murree Road, Faizabad, Islamabad</div>
+    </div>
+  </div>
+
+  <div class="map-frame">
+    <a href="https://www.google.com/maps/search/?api=1&query=Twin+City+Complex+Murree+Road+Faizabad+Islamabad" target="_blank" rel="noopener">View workshop on Google Maps →</a>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> Kanch Tech. Islamabad, Pakistan.</div>
+  <div>Custom glass &amp; aluminium fabrication</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // Subtle parallax on the glass-pane hero visual
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rack = document.getElementById('glassRack');
+  if (rack && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    const panes = rack.querySelectorAll('.pane');
+    const baseRot = [-11, -5, 1, 7, 13];
+    rack.addEventListener('mousemove', (e) => {
+      const r = rack.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      panes.forEach((p, i) => {
+        p.style.transform = `rotate(${baseRot[i] + x * 6}deg)`;
+      });
+    });
+    rack.addEventListener('mouseleave', () => {
+      panes.forEach((p, i) => { p.style.transform = `rotate(${baseRot[i]}deg)`; });
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
